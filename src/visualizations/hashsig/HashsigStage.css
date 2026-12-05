@@ -1,0 +1,343 @@
+/* Hash-based signatures: chain grid, Merkle tree, SLH-DSA schematic and the
+   table detail kind. Theme variables only. */
+
+.hs-stage {
+    display: block;
+    width: 100%;
+    height: auto;
+    font-family: var(--font-mono);
+}
+
+.hs-caption {
+    font-size: 11px;
+    font-weight: 600;
+    fill: var(--ink);
+}
+
+.hs-head {
+    font-size: 9px;
+    fill: var(--ink-faint);
+}
+
+.hs-halo {
+    paint-order: stroke;
+    stroke: var(--paper-raised);
+    stroke-width: 8px;
+}
+
+.hs-note {
+    font-size: 10px;
+    fill: var(--ink-soft);
+}
+
+.hs-note.is-strong {
+    font-weight: 600;
+    fill: var(--ink);
+}
+
+.hs-legend text {
+    font-size: 9px;
+    fill: var(--ink-soft);
+}
+
+.hs-stage .is-dim {
+    opacity: 0.28;
+}
+
+/* --- Chains ---------------------------------------------------------------- */
+
+.hs-arrow {
+    stroke: var(--ink-faint);
+    stroke-width: 1;
+}
+
+.hs-arrowhead {
+    fill: var(--ink-faint);
+}
+
+.hs-band {
+    fill: var(--gold-soft);
+}
+
+.hs-row-label {
+    font-size: 10px;
+    fill: var(--ink-soft);
+}
+
+.hs-digit {
+    font-size: 10.5px;
+    font-weight: 600;
+    fill: var(--ink);
+}
+
+.hs-value {
+    font-size: 9.5px;
+    fill: var(--cobalt);
+}
+
+.hs-value.is-ok {
+    fill: var(--green);
+}
+
+.hs-value.is-bad {
+    fill: var(--vermilion);
+}
+
+.hs-cell {
+    fill: var(--paper-sunken);
+    stroke: var(--hairline);
+    stroke-width: 1;
+    transition: fill 0.25s ease, stroke 0.25s ease;
+}
+
+.hs-cell.is-empty {
+    fill: none;
+}
+
+.hs-cell.is-start {
+    fill: var(--ink);
+    stroke: var(--ink);
+}
+
+.hs-cell.is-secret {
+    fill: var(--ink-faint);
+    fill-opacity: 0.45;
+    stroke: var(--ink-faint);
+}
+
+.hs-cell.is-open {
+    fill: var(--cobalt-soft);
+    stroke: var(--cobalt-soft);
+}
+
+.hs-cell.is-sig {
+    fill: var(--cobalt);
+    stroke: var(--cobalt);
+}
+
+.hs-cell.is-verified {
+    fill: var(--green-soft);
+    stroke: var(--green);
+}
+
+.hs-cell.is-public {
+    fill: var(--green-soft);
+    stroke: var(--green);
+    stroke-width: 1.5;
+}
+
+.hs-cell.is-match {
+    fill: var(--green);
+}
+
+.hs-cell.is-forged {
+    fill: var(--vermilion);
+    stroke: var(--vermilion);
+}
+
+.hs-cell.is-missing {
+    fill: var(--vermilion-soft);
+    stroke: var(--vermilion);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 2;
+}
+
+.hs-cell.is-leaked {
+    fill: var(--gold-soft);
+    stroke: var(--gold);
+}
+
+.hs-cell.is-second {
+    stroke: var(--gold);
+    stroke-width: 2.5;
+}
+
+.hs-missing-mark {
+    font-size: 11px;
+    font-weight: 600;
+    fill: var(--vermilion);
+}
+
+/* --- Merkle tree ----------------------------------------------------------- */
+
+.hs-edge {
+    stroke: var(--ink-faint);
+    stroke-width: 1;
+}
+
+.hs-edge.is-route {
+    stroke: var(--green);
+    stroke-width: 2;
+}
+
+.hs-node rect {
+    fill: var(--paper-sunken);
+    stroke: var(--ink-faint);
+    stroke-width: 1;
+    transition: fill 0.25s ease, stroke 0.25s ease;
+}
+
+.hs-node text {
+    font-size: 8.5px;
+    fill: var(--ink);
+}
+
+.hs-node.is-route rect {
+    fill: var(--green-soft);
+    stroke: var(--green);
+}
+
+.hs-node.is-path rect {
+    fill: var(--gold-soft);
+    stroke: var(--gold);
+    stroke-width: 2;
+}
+
+.hs-node.is-chosen rect {
+    stroke: var(--cobalt);
+    stroke-width: 2.5;
+}
+
+.hs-stage .hs-node.is-chosen.is-dim {
+    opacity: 1;
+}
+
+.hs-node.is-root rect {
+    fill: var(--green);
+    stroke: var(--green);
+}
+
+.hs-node.is-root text {
+    fill: var(--on-accent);
+    font-weight: 600;
+}
+
+.hs-leaf-index {
+    font-size: 9px;
+    fill: var(--ink-faint);
+}
+
+.hs-leaf-index.is-chosen {
+    font-weight: 600;
+    fill: var(--cobalt);
+}
+
+.hs-spent {
+    font-size: 8.5px;
+    font-weight: 600;
+    fill: var(--vermilion);
+}
+
+/* --- SLH-DSA schematic ----------------------------------------------------- */
+
+.hs-indices,
+.hs-stack,
+.hs-segment,
+.hs-totals {
+    transition: opacity 0.3s ease;
+}
+
+.hs-box {
+    fill: var(--paper-sunken);
+    stroke: var(--ink-faint);
+    stroke-width: 1;
+}
+
+.hs-box-text {
+    font-size: 10px;
+    fill: var(--ink);
+}
+
+.hs-chip {
+    fill: var(--cobalt-soft);
+    stroke: var(--cobalt);
+    stroke-width: 1;
+}
+
+.hs-chip-text {
+    font-size: 9.5px;
+    fill: var(--ink);
+}
+
+.hs-link {
+    stroke: var(--ink-faint);
+    stroke-width: 1;
+}
+
+.hs-link.is-dashed {
+    stroke-dasharray: 4 3;
+}
+
+.hs-xmss {
+    fill: var(--gold-soft);
+    stroke: var(--gold);
+    stroke-width: 1;
+    stroke-linejoin: round;
+}
+
+.hs-xmss.is-top {
+    fill: var(--green-soft);
+    stroke: var(--green);
+}
+
+.hs-leaf-dot {
+    fill: var(--cobalt);
+}
+
+.hs-fors-tree {
+    fill: var(--cobalt-soft);
+    stroke: var(--cobalt);
+    stroke-width: 0.8;
+    stroke-linejoin: round;
+}
+
+.hs-segment rect {
+    stroke: var(--paper-raised);
+    stroke-width: 1;
+}
+
+.hs-segment text {
+    font-size: 10px;
+    fill: var(--ink-soft);
+}
+
+.hs-segment.is-r rect {
+    fill: var(--ink);
+}
+
+.hs-segment.is-fors rect {
+    fill: var(--cobalt);
+}
+
+.hs-segment.is-ht rect {
+    fill: var(--gold);
+}
+
+/* --- Controls and the table detail kind ------------------------------------ */
+
+.control input.hs-message {
+    min-width: 220px;
+}
+
+.hs-table-wrap {
+    overflow-x: auto;
+}
+
+.hs-table td,
+.hs-table th {
+    white-space: nowrap;
+}
+
+.hs-table tr.is-checksum td {
+    background: var(--gold-soft);
+}
+
+.hs-table tr.is-selected td {
+    background: var(--cobalt-soft);
+    font-weight: 600;
+}
+
+.hs-table td:first-child,
+.hs-table th:first-child {
+    padding-left: 8px;
+}
