@@ -1,0 +1,125 @@
+export const meta = {
+    slug: 'post-quantum-learning-path',
+    title: 'A post-quantum learning path in five pages',
+    date: '2026-12-04',
+    readingMinutes: 7,
+    summary:
+        'Five interactive pages cover ML-KEM, ML-DSA, SLH-DSA, the hybrid TLS handshake and a migration map. This post gives the order, one experiment per page, and the facts as of December 2026.',
+};
+
+Shor's algorithm breaks RSA, Diffie-Hellman and elliptic curves on a large quantum
+computer. NIST published three replacement standards on August 13, 2024: FIPS 203,
+204 and 205. This atlas now has five pages on them. Read them in the order below.
+Each section names one experiment to run.
+
+## 1. ML-KEM: key exchange from noisy linear algebra
+
+Open [ML-KEM](#/visualizer/mlkem). The page builds a toy version over a ring with 8
+coefficients, then runs real ML-KEM-768 in your browser. The JavaScript implementation
+exchanges keys and ciphertexts with OpenSSL 3.5 in the test suite, in both directions.
+
+The public key is t = A·s + e. The noise e hides the secret s. Decryption works because
+the total noise stays under q/4.
+
+Experiment: [set q to 97 and eta to 4](#/visualizer/mlkem?q=97&eta=4). About 25% of
+exchanges now fail, because the noise crosses the threshold. Then set "Ciphertext in
+transit" to "one value changed". The message still decrypts, and the re-encryption check
+rejects it.
+That check is the Fujisaki-Okamoto transform, and it stops chosen-ciphertext attacks.
+
+## 2. ML-DSA: signatures that restart
+
+Open [ML-DSA](#/visualizer/mldsa). The signer picks a random mask y, computes a challenge
+c, and answers z = y + c·s. The value z would leak s through its distribution. The signer
+discards any z near the edge of its range and starts again.
+
+Experiment: [turn on "Skip the rejection step"](#/visualizer/mldsa?skip=1). The histogram
+of z shifts by the secret coefficient. An observer with 4,000 signatures reads the secret
+from that shift. With rejection on, the histogram is flat. ML-DSA-65 needs 5.1 attempts
+per signature on average.
+
+## 3. SLH-DSA: signatures from a hash function alone
+
+Open [SLH-DSA](#/visualizer/hashsig). The page signs with 10 hash chains, then
+authenticates that one-time key through an 8-leaf Merkle tree. Its security rests on
+SHA-2 or SHAKE and on no lattice assumption. The cost is size: 7,856 bytes for
+SLH-DSA-128s against 2,420 for ML-DSA-44.
+
+Experiment: [turn the forger on](#/visualizer/hashsig?forge=1). The forger raises one
+digit of the message, which only needs more hashing. The checksum chains then need a
+value the forger cannot compute. That checksum is why a Winternitz signature holds.
+
+## 4. The hybrid TLS handshake
+
+Open [Post-Quantum TLS Handshake](#/visualizer/pqtls). RFC 10024 defines X25519MLKEM768,
+code point 0x11EC. The client sends 1,216 bytes of key share and the server returns
+1,120. The session key mixes both secrets, so an attacker must break X25519 and ML-KEM-768.
+
+Experiment: compare [X25519 with ECDSA](#/visualizer/pqtls?group=X25519&sig=ecdsa-p256&transport=tcp)
+against [the hybrid with ML-DSA-44 certificates](#/visualizer/pqtls?group=X25519MLKEM768&sig=ml-dsa-44&transport=tcp).
+The key exchange adds 2,272 bytes and no round trip. The certificates add 17,144 bytes,
+which exceeds the 14,600-byte initial TCP window and costs one more round trip. This
+is why browsers shipped the key exchange first and left certificates for later.
+
+## 5. The migration map
+
+Open the [Post-Quantum Migration Map](#/visualizer/pqc-migration). Pick a system
+profile, the year a quantum computer arrives, and how long your migration takes. The map
+ranks every use of public-key cryptography in that profile.
+
+Experiment: open [the health-records profile at the harvest node](#/visualizer/pqc-migration?profile=health&break=2032&years=4&node=threat.harvest).
+Records stay secret for 25 years and migration takes 4. Mosca's inequality gives
+X + Y = 29 against Z = 6, so traffic recorded today is exposed for 23 years. Move the
+three sliders until the exposure reaches zero.
+
+The Inventory phase lists commands that test a live endpoint. Two of them:
+
+```bash
+openssl s_client -connect example.com:443 -groups X25519MLKEM768
+```
+
+```bash
+ssh -Q kex
+```
+
+The first needs OpenSSL 3.5 or later. The second lists `mlkem768x25519-sha256` on
+OpenSSH 10.0 or later.
+
+## The order of work in a real system
+
+1. Inventory every use of RSA, Diffie-Hellman and elliptic curves. A cryptographic bill
+   of materials (CBOM) is the usual format.
+2. Move key exchange to a hybrid first. Recorded traffic is the only data at risk before
+   a quantum computer exists. Chrome 131, Firefox 132, OpenSSL 3.5 and Go 1.24 already
+   default to X25519MLKEM768. OpenSSH 10.0 defaults to mlkem768x25519-sha256.
+3. Leave AES-256 and SHA-384 alone. Grover's algorithm halves their security exponent
+   at most, and it parallelizes poorly.
+4. Plan signatures by key lifetime. Firmware roots and long-lived certificate authorities
+   go first, because verifiers will still trust them after the break.
+5. Put algorithm names in configuration, with a version field in every stored
+   ciphertext and token. The next change then needs a config push in place of a code change.
+
+## Dates that bind
+
+- NIST IR 8547 (final, October 2026) deprecates 112-bit RSA and elliptic curves after
+  2030 and disallows all of them after 2035.
+- UK NCSC asks for discovery by 2028, priority migrations by 2031 and completion by 2035.
+- Google Cloud targets 2029 for its own migration.
+- Gidney estimated in 2025 that under one million noisy qubits factor RSA-2048 in under
+  a week. A 2026 preprint by Webster and others puts the count under 100,000.
+
+## What stays uncertain
+
+Lattice security rests on a conjecture. Anthropic published a quantum algorithm against
+Module-LWE on November 30, 2026. NCSC (December 1) and NIST (December 3) both say the
+standards remain recommended and the attack is impractical. NIST also announced a more
+aggressive deprecation timeline for classical algorithms. Hybrids cover the lattice
+risk on the key exchange side, and SLH-DSA covers it on the signature side.
+
+Quantum key distribution is a different technology. It needs dedicated hardware on
+both ends of every link, and it needs a channel that is already authenticated. Google's
+December 2025 assessment lists six such limits and chooses post-quantum cryptography.
+
+FIPS 206 (FN-DSA, from Falcon) and HQC have no public draft as of this post. The TLS
+page offers FN-DSA-512 with Falcon-512 sizes, 666 and 897 bytes, which a final standard
+may change.
