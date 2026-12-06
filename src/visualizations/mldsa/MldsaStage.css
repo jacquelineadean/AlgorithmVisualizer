@@ -1,0 +1,160 @@
+/* ML-DSA stage and the page's table view. Theme variables only. */
+
+.mldsa-stage {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* --- Text ------------------------------------------------------------------ */
+
+.mldsa-title {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    fill: var(--ink);
+}
+
+.mldsa-verdict {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.mldsa-column {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    fill: var(--ink);
+}
+
+.mldsa-tick,
+.mldsa-note,
+.mldsa-legend {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    fill: var(--ink-faint);
+}
+
+.mldsa-note {
+    fill: var(--ink-soft);
+}
+
+/* --- Guides ---------------------------------------------------------------- */
+
+.mldsa-grid {
+    stroke: var(--hairline);
+    stroke-width: 1;
+}
+
+.mldsa-axis {
+    stroke: var(--ink-faint);
+    stroke-width: 1;
+}
+
+.mldsa-limit {
+    stroke: var(--ink-soft);
+    stroke-width: 1;
+    stroke-dasharray: 5 4;
+}
+
+.mldsa-break {
+    stroke: var(--ink-faint);
+    stroke-width: 1;
+    stroke-dasharray: 2 3;
+}
+
+.mldsa-band {
+    fill: var(--green-soft);
+}
+
+.mldsa-danger {
+    fill: var(--vermilion-soft);
+}
+
+/* --- Marks ----------------------------------------------------------------- */
+
+.mldsa-dot {
+    transition: cy 0.35s ease, fill 0.2s ease;
+}
+
+.mldsa-bar {
+    transition: height 0.25s ease, y 0.25s ease;
+}
+
+/* Tones come after the base classes so they win on text and marks alike. */
+.mldsa-ink {
+    fill: var(--ink);
+}
+
+.mldsa-public {
+    fill: var(--cobalt);
+}
+
+.mldsa-secret,
+.mldsa-bad {
+    fill: var(--vermilion);
+}
+
+.mldsa-good {
+    fill: var(--green);
+}
+
+.mldsa-mask {
+    fill: var(--paper-raised);
+    stroke: var(--ink-soft);
+    stroke-width: 1.2;
+}
+
+.mldsa-muted {
+    opacity: 0.38;
+}
+
+.mldsa-pending {
+    opacity: 0.45;
+}
+
+/* --- Table detail kind (attempt list, parameter table) --------------------- */
+
+.mldsa-table {
+    border-collapse: collapse;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+}
+
+.mldsa-table th {
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    color: var(--ink-faint);
+    padding: 4px 18px 4px 0;
+}
+
+.mldsa-table td {
+    padding: 4px 18px 4px 0;
+    border-top: 1px solid var(--hairline);
+    white-space: nowrap;
+}
+
+.mldsa-table tr.fail td {
+    color: var(--ink-faint);
+}
+
+.mldsa-table tr.fail td:last-child {
+    color: var(--vermilion);
+}
+
+.mldsa-table tr.pass td:last-child {
+    color: var(--green);
+    font-weight: 600;
+}
+
+/* --- Controls -------------------------------------------------------------- */
+
+.control input.mldsa-message {
+    min-width: 220px;
+}
+
+.control input.mldsa-seed {
+    width: 96px;
+}
