@@ -389,6 +389,15 @@ Huffman coding (Huffman 1952), PageRank as power iteration on an editable graph
 (Brin & Page 1998), Euclid's algorithm standalone (Euclid, *Elements* VII — Heath trans.;
 Knuth §4.5.2), SHA-256 rounds (NIST FIPS 180-4), Fourier epicycles (Fourier 1822).
 
+### 4g. Post-quantum cryptography track (L) ✅
+
+Five entries, added 2026-12-04, read in this order: ML-KEM (FIPS 203), ML-DSA (FIPS 204),
+SLH-DSA (FIPS 205), the hybrid TLS 1.3 handshake (RFC 9954, RFC 10024), and a migration
+drill-down map (Mosca 2018, NIST IR 8547). `mlkem/fips203.js` is a full ML-KEM in
+JavaScript. Its tests exchange keys and ciphertexts with OpenSSL 3.5 in both directions.
+Every byte count on the five pages is computed from parameter sets and checked against
+`node:crypto`. The blog post `post-quantum-learning-path` gives the reading order.
+
 **Acceptance criteria**
 - Every domain has ≥ 2 live entries; 20+ live total; each new entry flips its catalog card
   planned → live with sources + gate in the same PR.
@@ -506,7 +515,7 @@ Phase tags mark where each entry is scheduled; unmarked "later" items are unsche
 
 | Domain | Live | Next up | Later |
 | --- | --- | --- | --- |
-| Cryptography | RSA, Diffie–Hellman, Vigenère, SHA-256 | — | AES rounds, elliptic curves, lattices/LLL (P3) |
+| Cryptography | RSA, Diffie–Hellman, Vigenère, SHA-256, ML-KEM, ML-DSA, SLH-DSA, post-quantum TLS, migration map | — | AES rounds, elliptic curves, LLL reduction (P3), HQC and FN-DSA once NIST publishes drafts |
 | Graphs & pathfinding | Dijkstra, A*, BFS, PageRank | — | Bellman–Ford, max-flow, MST, weighted terrain |
 | Sorting & order | Quicksort, merge sort | — | Heapsort, radix, sorting networks (P3) |
 | Numbers & primes | Sieve of Eratosthenes, Euclid | — | Miller–Rabin, Karatsuba, FFT multiply |

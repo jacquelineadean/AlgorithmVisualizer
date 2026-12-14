@@ -1,0 +1,87 @@
+/* Post-quantum TLS stage: the shared protocol stage plus a byte budget band.
+   Colors come from theme variables only. */
+
+.pqtls-stage {
+    min-width: 640px;
+}
+
+.pqtls-budget {
+    display: block;
+    width: 100%;
+    min-width: 640px;
+    margin-top: 6px;
+    font-family: var(--font-mono);
+}
+
+.pqtls-budget .budget-caption {
+    font-family: var(--font-sans);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    fill: var(--ink-faint);
+}
+
+.pqtls-budget .budget-total,
+.pqtls-budget .budget-verdict {
+    font-size: 11px;
+    fill: var(--ink-soft);
+}
+
+.pqtls-budget .budget-verdict.fits {
+    fill: var(--green);
+}
+
+.pqtls-budget .budget-verdict.over {
+    fill: var(--vermilion);
+}
+
+.pqtls-budget .budget-track {
+    fill: var(--paper-sunken);
+    stroke: var(--hairline);
+    stroke-width: 1;
+}
+
+.pqtls-budget .budget-seg {
+    transition: opacity 0.4s ease;
+}
+
+.pqtls-budget .budget-seg.pending {
+    opacity: 0.18;
+}
+
+.pqtls-budget .keyshare {
+    fill: var(--cobalt);
+}
+
+.pqtls-budget .signatures {
+    fill: var(--vermilion);
+}
+
+.pqtls-budget .publickeys {
+    fill: var(--gold);
+}
+
+.pqtls-budget .other {
+    fill: var(--ink-faint);
+}
+
+.pqtls-budget .budget-limit {
+    stroke: var(--ink);
+    stroke-width: 1.5;
+}
+
+.pqtls-budget .budget-boundary {
+    stroke: var(--ink-soft);
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+}
+
+.pqtls-budget .budget-label {
+    font-size: 10px;
+    fill: var(--ink-soft);
+}
+
+.pqtls-budget .budget-legend {
+    font-size: 10.5px;
+    fill: var(--ink-soft);
+}

@@ -32,5 +32,10 @@ import './fourier';
 import './gptq';
 import './awq';
 import './smoothquant';
+import './mlkem';
+import './mldsa';
+import './hashsig';
+import './pqtls';
+import './pqcmigration';
 
 export { getVisualization, listVisualizations } from './registry';

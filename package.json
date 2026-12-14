@@ -21,18 +21,18 @@
     "katex": "^0.19.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
-    "react-router-dom": "^7.18.5",
-    "three": "^0.186.1"
+    "react-router-dom": "^7.18.7",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
-    "@testing-library/user-event": "^14.6.1",
-    "@vitejs/plugin-react": "^6.3.0",
+    "@testing-library/user-event": "^14.6.14",
+    "@vitejs/plugin-react": "^6.3.1",
     "gh-pages": "^6.3.0",
     "jsdom": "^29.1.1",
-    "vite": "^8.3.7",
+    "vite": "^8.4.1",
     "vitest": "^4.1.9"
   },
   "browserslist": {

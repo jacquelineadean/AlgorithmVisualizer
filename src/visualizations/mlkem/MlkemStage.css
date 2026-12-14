@@ -1,0 +1,154 @@
+.mlkem-stage {
+    width: 100%;
+    display: block;
+    min-width: 640px;
+    font-family: var(--font-mono);
+}
+
+.mk-cell {
+    transition: opacity 0.3s ease, fill 0.3s ease;
+}
+
+.mk-cell.empty {
+    fill: none;
+    stroke: var(--hairline);
+    stroke-width: 1;
+}
+
+.mk-pos {
+    fill: var(--cobalt);
+}
+
+.mk-neg {
+    fill: var(--vermilion);
+}
+
+.mk-zero {
+    fill: var(--ink-faint);
+}
+
+.mk-uni {
+    fill: var(--ink);
+}
+
+.mk-bit1 {
+    fill: var(--gold);
+}
+
+.mk-bit0 {
+    fill: var(--paper-raised);
+    stroke: var(--gold);
+    stroke-width: 1;
+}
+
+.mk-row-label,
+.mk-note {
+    font-family: var(--font-sans);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    fill: var(--ink-faint);
+}
+
+.mk-note {
+    letter-spacing: 0.04em;
+    text-transform: none;
+    font-family: var(--font-mono);
+}
+
+.mk-cap {
+    font-size: 10px;
+    fill: var(--ink-soft);
+}
+
+.mk-cap.secret {
+    fill: var(--vermilion);
+}
+
+.mk-cap.now {
+    font-weight: 700;
+    fill: var(--ink);
+}
+
+.mk-cap.secret.now {
+    fill: var(--vermilion);
+}
+
+.mk-op {
+    font-size: 15px;
+    fill: var(--ink-soft);
+    text-anchor: middle;
+}
+
+.mk-zone-0 {
+    fill: var(--green-soft);
+}
+
+.mk-zone-1 {
+    fill: var(--gold-soft);
+}
+
+.mk-zone-label {
+    font-family: var(--font-sans);
+    font-size: 10px;
+    fill: var(--ink-faint);
+}
+
+.mk-threshold {
+    stroke: var(--ink-soft);
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+}
+
+.mk-axis {
+    stroke: var(--ink-faint);
+    stroke-width: 1;
+}
+
+.mk-tick {
+    font-size: 10px;
+    fill: var(--ink-faint);
+    text-anchor: middle;
+}
+
+.mk-dot.ok {
+    fill: var(--green);
+}
+
+.mk-dot.bad {
+    fill: var(--vermilion);
+}
+
+.mk-verdict {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.mk-verdict.ok {
+    fill: var(--green);
+}
+
+.mk-verdict.bad {
+    fill: var(--vermilion);
+}
+
+/* Custom detail kind: a plain table inside the shared math block. */
+.mk-table td {
+    padding: 3px 18px 3px 0;
+    vertical-align: top;
+}
+
+.mk-table.prose td {
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+    white-space: normal;
+    padding: 6px 18px 6px 0;
+}
+
+.mk-table.prose td:first-child {
+    font-weight: 600;
+    min-width: 11ch;
+}

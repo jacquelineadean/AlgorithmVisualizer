@@ -146,6 +146,71 @@ export const CATALOG = [
         route: '/visualizer/sha-256',
     },
     {
+        id: 'mlkem',
+        name: 'ML-KEM (Kyber): Lattice Key Exchange',
+        domain: 'cryptography',
+        year: 2024,
+        authors: 'Regev · Bos et al. · NIST FIPS 203',
+        summary:
+            'Two parties publish noisy linear equations, cancel almost all the noise, and round the rest away to share a key that Shor’s algorithm cannot reach.',
+        intro:
+            'Step through a key exchange on an eight-coefficient ring, watch the decryption noise against its budget, then run the full ML-KEM-768 standard in this page. Change the modulus, the noise or the ciphertext to see where it breaks.',
+        status: 'live',
+        route: '/visualizer/mlkem',
+    },
+    {
+        id: 'mldsa',
+        name: 'ML-DSA (Dilithium): Lattice Signatures',
+        domain: 'cryptography',
+        year: 2024,
+        authors: 'Lyubashevsky · Ducas et al. · NIST FIPS 204',
+        summary:
+            'A lattice signature that restarts signing whenever the response would leak the private key.',
+        intro:
+            'Sign a message with a toy ML-DSA over an 8-coefficient ring, see each rejected attempt, and compare the leak with and without the rejection step.',
+        status: 'live',
+        route: '/visualizer/mldsa',
+    },
+    {
+        id: 'hashsig',
+        name: 'SLH-DSA (SPHINCS+): Hash-Based Signatures',
+        domain: 'cryptography',
+        year: 2024,
+        authors: 'Lamport · Merkle · Bernstein et al. · NIST FIPS 205',
+        summary:
+            'Signatures built from a hash function alone, from one hash chain to the 7,856-byte SLH-DSA signature.',
+        intro:
+            'Sign a message with 10 hash chains, climb an 8-leaf Merkle tree, and compute every FIPS 205 signature size. Turn on the forger to see what the checksum stops.',
+        status: 'live',
+        route: '/visualizer/hashsig',
+    },
+    {
+        id: 'pqtls',
+        name: 'Post-Quantum TLS Handshake',
+        domain: 'cryptography',
+        year: 2026,
+        authors: 'Stebila et al. · Kwiatkowski et al. · IETF RFC 9954, RFC 10024',
+        summary:
+            'A TLS 1.3 handshake with X25519MLKEM768 sends 2,336 bytes of key shares in place of 64. ML-DSA-44 certificates add 17,144 bytes.',
+        intro:
+            'Pick a key exchange group, a certificate signature algorithm and a transport. Step through the handshake to see its bytes, packets and round trips, and what a recording made today yields to a quantum computer later.',
+        status: 'live',
+        route: '/visualizer/pqtls',
+    },
+    {
+        id: 'pqc-migration',
+        name: 'Post-Quantum Migration Map',
+        domain: 'cryptography',
+        year: 2026,
+        authors: 'Mosca · NIST IR 8547 · IETF · Google',
+        summary:
+            'Where public-key cryptography sits in a system, what a quantum computer breaks first, and what each replacement costs in bytes.',
+        intro:
+            'Pick a system and an arrival year for a quantum computer. The map ranks every use of cryptography, sizes the replacements against real limits, and shows the commands that check a live endpoint.',
+        status: 'live',
+        route: '/visualizer/pqc-migration',
+    },
+    {
         id: 'euclid',
         name: 'Euclid’s Algorithm',
         domain: 'numbers',
